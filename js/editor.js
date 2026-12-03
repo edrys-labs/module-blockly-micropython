@@ -8,6 +8,43 @@
   const container = document.getElementById('editor')
   const main = document.querySelector('main')
 
+  // ---------------------------------------------------------------- texts
+
+  // Toolbox categories in the user's language. Only the shown name changes;
+  // the blocks and the program stay as they are.
+  const toolboxPythonToBlocks = BlockMirrorBlockEditor.prototype.toolboxPythonToBlocks
+  BlockMirrorBlockEditor.prototype.toolboxPythonToBlocks = function (toolbox) {
+    const named = toolbox.map((category) =>
+      category?.name ? { ...category, name: t('cat' + category.name.replace(/\W/g, '')) || category.name } : category
+    )
+    return toolboxPythonToBlocks.call(this, named)
+  }
+
+  // Blockly's own texts (context menu, variable dialogs): its message files
+  // set Blockly.Msg when loaded. Each file has every key, so a copy of
+  // Blockly.Msg after loading is that language; switching back uses the copy.
+  const BLOCKLY_LANGUAGES = ['en', 'de', 'uk', 'ar', 'es']
+  const blocklyMessages = { en: { ...Blockly.Msg } }
+  function applyBlocklyLanguage() {
+    const lang = BLOCKLY_LANGUAGES.includes(language()) ? language() : 'en'
+    if (blocklyMessages[lang]) return Blockly.setLocale(blocklyMessages[lang])
+    const script = document.createElement('script')
+    script.src = 'vendor/blockly/msg/' + lang + '.js'
+    script.onload = () => {
+      blocklyMessages[lang] = { ...Blockly.Msg }
+      // the language may have changed again while the file loaded
+      applyBlocklyLanguage()
+    }
+    script.onerror = () => console.warn('Blockly messages for "' + lang + '" could not be loaded')
+    document.head.appendChild(script)
+  }
+
+  Edrys.onLanguage?.(() => {
+    translatePage()
+    applyBlocklyLanguage()
+    BM.editor?.blockEditor.remakeToolbox()
+  })
+
   // ---------------------------------------------------------------- errors
 
   function showError(message) {
@@ -19,7 +56,7 @@
     window.dispatchEvent(new Event('blockly-micropython-error'))
   }
 
-  const BM = (window.BlocklyMicroPython = { showError, start })
+  const BM = (window.BlocklyMicroPython = { showError, start, t })
 
   // ---------------------------------------------------------------- editor
 
@@ -44,7 +81,7 @@
     } catch (e) {
       console.error(e)
       document.getElementById('loading').textContent = ''
-      showError('The block editor could not start: ' + (e.message || e))
+      showError(t('startError', e.message || e))
       return false
     }
     document.getElementById('loading').remove()

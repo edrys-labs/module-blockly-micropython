@@ -5,6 +5,7 @@
  */
 ;(function () {
   const BM = window.BlocklyMicroPython
+  const { showError, t } = BM
 
   // The run button sends the Python code with this subject, unless
   // config.runCommand names another.
@@ -29,36 +30,41 @@
 
   // ---------------------------------------------------------------- status
 
-  // connecting, sending, saved, local, unsaved, error
+  // the pill's colour for each state; the text is t(state)
   const STATUS = {
-    connecting: ['warn', 'Connecting…'],
-    sending: ['warn', 'Sending…'],
-    saved: ['ok', 'Saved'],
-    local: ['', 'Local only'],
-    unsaved: ['warn', 'Not saved in this browser'],
-    error: ['error', 'Error'],
+    connecting: 'warn',
+    sending: 'warn',
+    saved: 'ok',
+    local: '',
+    unsaved: 'warn',
+    error: 'error',
   }
   let status = 'connecting'
   function setStatus(state = status) {
     status = state
     const shown = document.getElementById('errors').hidden ? state : 'error'
-    const [cls, text] = STATUS[shown]
+    const cls = STATUS[shown]
     const pill = document.getElementById('status')
     pill.className = 'edrys-pill' + (cls ? ' ' + cls : '')
     pill.dataset.state = shown
-    pill.textContent = text
+    pill.textContent = t(shown)
   }
   window.addEventListener('blockly-micropython-error', () => setStatus())
   setStatus()
 
-  const { showError } = BM
+  // Reset's title: startShared switches it to the one for the whole room
+  let resetTitle = 'resetTitle'
+  Edrys.onLanguage?.(() => {
+    setStatus()
+    document.getElementById('reset').title = t(resetTitle)
+  })
 
   // ---------------------------------------------------------------- start
 
   Edrys.onReady(() => {
     let config = Edrys.module.config
     if (config && typeof config !== 'object') {
-      showError('The module settings are not valid JSON/YAML; they were ignored.')
+      showError(t('configError'))
       config = {}
     }
     config = config || {}
@@ -69,12 +75,12 @@
     const boards = BlocklyMicroPythonBoards.names()
     let board = config.board || DEFAULT_BOARD
     if (!boards.includes(board)) {
-      showError('Unknown board "' + board + '" in the module settings. Known boards: ' + boards.join(', ') + '.')
+      showError(t('boardError', board, boards.join(', ')))
       board = DEFAULT_BOARD
     }
     let mode = config.mode || 'split'
     if (!MODES.includes(mode)) {
-      showError('Unknown mode "' + mode + '" in the module settings. Known modes: ' + MODES.join(', ') + '.')
+      showError(t('modeError', mode, MODES.join(', ')))
       mode = 'split'
     }
     if (!BM.start(board, mode)) return
@@ -88,7 +94,7 @@
       try {
         Edrys.sendMessage(runSubject, BM.getCode())
       } catch (e) {
-        showError('The code could not be sent: ' + e.message)
+        showError(t('sendError', e.message))
       }
     })
 
@@ -155,7 +161,8 @@
     // and stations get the button (it hides it; it is no permission check).
     const reset = document.getElementById('reset')
     if (Edrys.role === 'student') reset.hidden = true
-    reset.title = 'Back to the start program from the module settings, for everyone in the room'
+    resetTitle = 'resetTitleShared'
+    reset.title = t(resetTitle)
     reset.addEventListener('click', () => {
       window.clearTimeout(timer)
       timer = null

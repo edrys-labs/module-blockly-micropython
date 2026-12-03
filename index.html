@@ -8,6 +8,10 @@
       name="description"
       content="Program MicroPython boards (Calliope mini, micro:bit, or any board) with blocks, as text, or both side by side: a change in the blocks rewrites the Python, a change in the Python rebuilds the blocks. With synchronize, everyone in a room edits one program together; the run button sends the Python to the room, e.g. to module-micropython-simulator or a terminal at the station. Configuration options:<br><br><a href='https://github.com/edrys-labs/module-blockly-micropython' target='_blank'>https://github.com/edrys-labs/module-blockly-micropython</a>"
     />
+    <meta name="description" lang="de" content="MicroPython-Boards (Calliope mini, micro:bit oder jedes andere Board) mit Blöcken, als Text oder beides nebeneinander programmieren: eine Änderung an den Blöcken schreibt das Python neu, eine Änderung am Python baut die Blöcke neu. Mit synchronize bearbeiten alle in einem Raum gemeinsam ein Programm; der Ausführen-Knopf sendet das Python in den Raum, z. B. an module-micropython-simulator oder ein Terminal an der Station. Einstellungen:<br><br><a href='https://github.com/edrys-labs/module-blockly-micropython' target='_blank'>https://github.com/edrys-labs/module-blockly-micropython</a>" />
+    <meta name="description" lang="uk" content="Програмуйте плати MicroPython (Calliope mini, micro:bit або будь-яку іншу) блоками, текстом або обома поруч: зміна в блоках переписує Python, зміна в Python перебудовує блоки. З synchronize усі в кімнаті редагують одну програму разом; кнопка запуску надсилає Python у кімнату, наприклад до module-micropython-simulator або терміналу на станції. Налаштування:<br><br><a href='https://github.com/edrys-labs/module-blockly-micropython' target='_blank'>https://github.com/edrys-labs/module-blockly-micropython</a>" />
+    <meta name="description" lang="ar" content="برمج لوحات MicroPython (Calliope mini أو micro:bit أو أي لوحة أخرى) بالكتل أو كنص أو كليهما جنبًا إلى جنب: التغيير في الكتل يعيد كتابة Python، والتغيير في Python يعيد بناء الكتل. مع synchronize يحرر كل من في الغرفة برنامجًا واحدًا معًا؛ ويرسل زر التشغيل كود Python إلى الغرفة، مثلًا إلى module-micropython-simulator أو إلى طرفية في المحطة. خيارات الإعداد:<br><br><a href='https://github.com/edrys-labs/module-blockly-micropython' target='_blank'>https://github.com/edrys-labs/module-blockly-micropython</a>" />
+    <meta name="description" lang="es" content="Programa placas MicroPython (Calliope mini, micro:bit o cualquier otra) con bloques, como texto o ambos lado a lado: un cambio en los bloques reescribe el Python y un cambio en el Python reconstruye los bloques. Con synchronize, todos en una sala editan juntos un programa; el botón de ejecutar envía el Python a la sala, p. ej. a module-micropython-simulator o a una terminal en la estación. Opciones de configuración:<br><br><a href='https://github.com/edrys-labs/module-blockly-micropython' target='_blank'>https://github.com/edrys-labs/module-blockly-micropython</a>" />
     <meta name="show-in" content="*" />
     <meta name="icon" content="mdi-puzzle" />
     <link rel="icon" href="data:," />
@@ -18,24 +22,59 @@
           'board': {
             'type': 'select',
             'options': ['calliope', 'microbit', 'generic'],
-            'hint': 'Board the blocks are for: Calliope mini (default), BBC micro:bit, or generic (any MicroPython board: Python blocks, time and machine.Pin)'
+            'label': { 'en': 'Board', 'de': 'Board', 'uk': 'Плата', 'ar': 'اللوحة', 'es': 'Placa' },
+            'hint': {
+              'en': 'Board the blocks are for: Calliope mini (default), BBC micro:bit, or generic (any MicroPython board: Python blocks, time and machine.Pin)',
+              'de': 'Board, für das die Blöcke sind: Calliope mini (Standard), BBC micro:bit oder generic (jedes MicroPython-Board: Python-Blöcke, time und machine.Pin)',
+              'uk': 'Плата, для якої блоки: Calliope mini (типово), BBC micro:bit або generic (будь-яка плата MicroPython: блоки Python, time і machine.Pin)',
+              'ar': 'اللوحة التي تُصمَّم لها الكتل: Calliope mini (الافتراضي) أو BBC micro:bit أو generic (أي لوحة MicroPython: كتل Python و time و machine.Pin)',
+              'es': 'Placa para la que son los bloques: Calliope mini (predeterminada), BBC micro:bit o generic (cualquier placa MicroPython: bloques de Python, time y machine.Pin)'
+            }
           },
           'code': {
             'type': 'code-area',
-            'hint': 'MicroPython program the room (or each person, without synchronize) starts with. Empty: start with an empty program.'
+            'label': { 'en': 'Start program', 'de': 'Startprogramm', 'uk': 'Початкова програма', 'ar': 'برنامج البداية', 'es': 'Programa inicial' },
+            'hint': {
+              'en': 'MicroPython program the room (or each person, without synchronize) starts with. Empty: start with an empty program.',
+              'de': 'MicroPython-Programm, mit dem der Raum (oder ohne synchronize jede Person) beginnt. Leer: Start mit einem leeren Programm.',
+              'uk': 'Програма MicroPython, з якої починає кімната (або кожна особа, без synchronize). Порожньо: почати з порожньої програми.',
+              'ar': 'برنامج MicroPython الذي تبدأ به الغرفة (أو كل شخص، بدون synchronize). فارغ: البدء ببرنامج فارغ.',
+              'es': 'Programa MicroPython con el que empieza la sala (o cada persona, sin synchronize). Vacío: empezar con un programa vacío.'
+            }
           },
           'synchronize': {
             'type': 'boolean',
-            'hint': 'Share one program across all peers in the room, edited together; otherwise each peer builds their own copy, kept in their browser'
+            'label': { 'en': 'Synchronize', 'de': 'Synchronisieren', 'uk': 'Синхронізувати', 'ar': 'مزامنة', 'es': 'Sincronizar' },
+            'hint': {
+              'en': 'Share one program across all peers in the room, edited together; otherwise each peer builds their own copy, kept in their browser',
+              'de': 'Ein Programm für alle im Raum, gemeinsam bearbeitet; sonst baut jede Person ihre eigene Kopie, die in ihrem Browser bleibt',
+              'uk': 'Одна програма для всіх у кімнаті, яку редагують разом; інакше кожен створює власну копію, що зберігається в його браузері',
+              'ar': 'برنامج واحد مشترك لكل من في الغرفة يُحرَّر معًا؛ وإلا يبني كل شخص نسخته الخاصة المحفوظة في متصفحه',
+              'es': 'Un programa compartido por todos en la sala, editado en conjunto; si no, cada persona crea su propia copia, guardada en su navegador'
+            }
           },
           'mode': {
             'type': 'select',
             'options': ['split', 'block', 'text'],
-            'hint': 'View the editor opens with: blocks and Python side by side (default), blocks only, or Python only. Everyone can switch.'
+            'label': { 'en': 'View', 'de': 'Ansicht', 'uk': 'Вигляд', 'ar': 'العرض', 'es': 'Vista' },
+            'hint': {
+              'en': 'View the editor opens with: blocks and Python side by side (default), blocks only, or Python only. Everyone can switch.',
+              'de': 'Ansicht beim Öffnen: Blöcke und Python nebeneinander (Standard), nur Blöcke oder nur Python. Alle können umschalten.',
+              'uk': 'Вигляд, з яким відкривається редактор: блоки й Python поруч (типово), лише блоки або лише Python. Перемикати може кожен.',
+              'ar': 'العرض الذي يُفتح به المحرر: الكتل وPython جنبًا إلى جنب (الافتراضي) أو الكتل فقط أو Python فقط. يمكن للجميع التبديل.',
+              'es': 'Vista con la que se abre el editor: bloques y Python lado a lado (predeterminada), solo bloques o solo Python. Todos pueden cambiarla.'
+            }
           },
           'runCommand': {
             'type': 'string',
-            'hint': 'Subject the run button sends the Python code with (default: execute)'
+            'label': { 'en': 'Run command', 'de': 'Ausführen-Befehl', 'uk': 'Команда запуску', 'ar': 'أمر التشغيل', 'es': 'Comando de ejecución' },
+            'hint': {
+              'en': 'Subject the run button sends the Python code with (default: execute)',
+              'de': 'Betreff, mit dem der Ausführen-Knopf den Python-Code sendet (Standard: execute)',
+              'uk': 'Тема, з якою кнопка запуску надсилає код Python (типово: execute)',
+              'ar': 'الموضوع الذي يرسل به زر التشغيل كود Python (الافتراضي: execute)',
+              'es': 'Asunto con el que el botón de ejecutar envía el código Python (predeterminado: execute)'
+            }
           }
         }
       }"
@@ -69,35 +108,36 @@
     <header class="edrys-toolbar">
       <span id="status" class="edrys-pill warn" role="status">Connecting&hellip;</span>
       <span class="edrys-spacer"></span>
-      <div class="modes" role="group" aria-label="View">
-        <button type="button" data-mode="block" aria-pressed="false" title="Blocks only">
-          <span class="oi" data-glyph="puzzle-piece" aria-hidden="true"></span><span class="label"> Blocks</span>
+      <div class="modes" role="group" aria-label="View" data-i18n-label="view">
+        <button type="button" data-mode="block" aria-pressed="false" title="Blocks only" data-i18n-title="blocksTitle">
+          <span class="oi" data-glyph="puzzle-piece" aria-hidden="true"></span> <span class="label" data-i18n="blocks">Blocks</span>
         </button>
-        <button type="button" data-mode="split" aria-pressed="true" title="Blocks and Python side by side">
-          <span class="oi" data-glyph="grid-two-up" aria-hidden="true"></span><span class="label"> Both</span>
+        <button type="button" data-mode="split" aria-pressed="true" title="Blocks and Python side by side" data-i18n-title="bothTitle">
+          <span class="oi" data-glyph="grid-two-up" aria-hidden="true"></span> <span class="label" data-i18n="both">Both</span>
         </button>
-        <button type="button" data-mode="text" aria-pressed="false" title="Python only">
+        <button type="button" data-mode="text" aria-pressed="false" title="Python only" data-i18n-title="pythonTitle">
           <span class="oi" data-glyph="code" aria-hidden="true"></span><span class="label"> Python</span>
         </button>
       </div>
       <button type="button" id="reset" disabled title="Back to the start program from the module settings">
-        <span class="oi" data-glyph="reload" aria-hidden="true"></span><span class="label"> Reset</span>
+        <span class="oi" data-glyph="reload" aria-hidden="true"></span> <span class="label" data-i18n="reset">Reset</span>
       </button>
     </header>
 
     <main>
       <div id="editor"></div>
-      <p id="loading" class="loading">Loading&hellip;</p>
+      <p id="loading" class="loading" data-i18n="loading">Loading&hellip;</p>
     </main>
 
     <div id="errors" role="alert" hidden></div>
 
     <footer class="edrys-footer">
       <button type="button" id="run" class="primary" disabled>
-        <span class="oi" data-glyph="media-play" aria-hidden="true"></span> Run
+        <span class="oi" data-glyph="media-play" aria-hidden="true"></span> <span data-i18n="run">Run</span>
       </button>
     </footer>
 
+    <script src="js/i18n.js"></script>
     <script src="js/editor.js"></script>
     <script src="js/edrys.js"></script>
   </body>
