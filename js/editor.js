@@ -81,7 +81,7 @@
     } catch (e) {
       console.error(e)
       document.getElementById('loading').textContent = ''
-      showError(t('startError', e.message || e))
+      showError(t('startError', { error: e.message || e }))
       return false
     }
     document.getElementById('loading').remove()

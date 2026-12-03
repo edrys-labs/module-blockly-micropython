@@ -75,12 +75,12 @@
     const boards = BlocklyMicroPythonBoards.names()
     let board = config.board || DEFAULT_BOARD
     if (!boards.includes(board)) {
-      showError(t('boardError', board, boards.join(', ')))
+      showError(t('boardError', { board, boards: boards.join(', ') }))
       board = DEFAULT_BOARD
     }
     let mode = config.mode || 'split'
     if (!MODES.includes(mode)) {
-      showError(t('modeError', mode, MODES.join(', ')))
+      showError(t('modeError', { mode, modes: MODES.join(', ') }))
       mode = 'split'
     }
     if (!BM.start(board, mode)) return
@@ -94,7 +94,7 @@
       try {
         Edrys.sendMessage(runSubject, BM.getCode())
       } catch (e) {
-        showError(t('sendError', e.message))
+        showError(t('sendError', { error: e.message }))
       }
     })
 

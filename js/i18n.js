@@ -20,11 +20,11 @@ const TEXTS = {
     resetTitleShared: 'Back to the start program from the module settings, for everyone in the room',
     loading: 'Loading…',
     run: 'Run',
-    startError: 'The block editor could not start: {0}',
+    startError: 'The block editor could not start: {error}',
     configError: 'The module settings are not valid JSON/YAML; they were ignored.',
-    boardError: 'Unknown board "{0}" in the module settings. Known boards: {1}.',
-    modeError: 'Unknown mode "{0}" in the module settings. Known modes: {1}.',
-    sendError: 'The code could not be sent: {0}',
+    boardError: 'Unknown board "{board}" in the module settings. Known boards: {boards}.',
+    modeError: 'Unknown mode "{mode}" in the module settings. Known modes: {modes}.',
+    sendError: 'The code could not be sent: {error}',
     catVariables: 'Variables',
     catLogic: 'Logic',
     catLoops: 'Loops',
@@ -58,11 +58,11 @@ const TEXTS = {
     resetTitleShared: 'Zurück zum Startprogramm aus den Moduleinstellungen, für alle im Raum',
     loading: 'Wird geladen…',
     run: 'Ausführen',
-    startError: 'Der Block-Editor konnte nicht starten: {0}',
+    startError: 'Der Block-Editor konnte nicht starten: {error}',
     configError: 'Die Moduleinstellungen sind kein gültiges JSON/YAML; sie wurden ignoriert.',
-    boardError: 'Unbekanntes Board „{0}“ in den Moduleinstellungen. Bekannte Boards: {1}.',
-    modeError: 'Unbekannte Ansicht „{0}“ in den Moduleinstellungen. Bekannte Ansichten: {1}.',
-    sendError: 'Der Code konnte nicht gesendet werden: {0}',
+    boardError: 'Unbekanntes Board „{board}“ in den Moduleinstellungen. Bekannte Boards: {boards}.',
+    modeError: 'Unbekannte Ansicht „{mode}“ in den Moduleinstellungen. Bekannte Ansichten: {modes}.',
+    sendError: 'Der Code konnte nicht gesendet werden: {error}',
     catVariables: 'Variablen',
     catLogic: 'Logik',
     catLoops: 'Schleifen',
@@ -96,11 +96,11 @@ const TEXTS = {
     resetTitleShared: 'Повернутися до початкової програми з налаштувань модуля, для всіх у кімнаті',
     loading: 'Завантаження…',
     run: 'Запустити',
-    startError: 'Не вдалося запустити редактор блоків: {0}',
+    startError: 'Не вдалося запустити редактор блоків: {error}',
     configError: 'Налаштування модуля не є коректним JSON/YAML; їх проігноровано.',
-    boardError: 'Невідома плата «{0}» у налаштуваннях модуля. Відомі плати: {1}.',
-    modeError: 'Невідомий режим «{0}» у налаштуваннях модуля. Відомі режими: {1}.',
-    sendError: 'Не вдалося надіслати код: {0}',
+    boardError: 'Невідома плата «{board}» у налаштуваннях модуля. Відомі плати: {boards}.',
+    modeError: 'Невідомий режим «{mode}» у налаштуваннях модуля. Відомі режими: {modes}.',
+    sendError: 'Не вдалося надіслати код: {error}',
     catVariables: 'Змінні',
     catLogic: 'Логіка',
     catLoops: 'Цикли',
@@ -134,11 +134,11 @@ const TEXTS = {
     resetTitleShared: 'العودة إلى برنامج البداية من إعدادات الوحدة، لكل من في الغرفة',
     loading: 'جارٍ التحميل…',
     run: 'تشغيل',
-    startError: 'تعذر تشغيل محرر الكتل: {0}',
+    startError: 'تعذر تشغيل محرر الكتل: {error}',
     configError: 'إعدادات الوحدة ليست JSON/YAML صالحًا؛ تم تجاهلها.',
-    boardError: 'لوحة غير معروفة "{0}" في إعدادات الوحدة. اللوحات المعروفة: {1}.',
-    modeError: 'وضع عرض غير معروف "{0}" في إعدادات الوحدة. الأوضاع المعروفة: {1}.',
-    sendError: 'تعذر إرسال الكود: {0}',
+    boardError: 'لوحة غير معروفة "{board}" في إعدادات الوحدة. اللوحات المعروفة: {boards}.',
+    modeError: 'وضع عرض غير معروف "{mode}" في إعدادات الوحدة. الأوضاع المعروفة: {modes}.',
+    sendError: 'تعذر إرسال الكود: {error}',
     catVariables: 'المتغيرات',
     catLogic: 'المنطق',
     catLoops: 'الحلقات',
@@ -172,11 +172,11 @@ const TEXTS = {
     resetTitleShared: 'Volver al programa inicial de los ajustes del módulo, para todos en la sala',
     loading: 'Cargando…',
     run: 'Ejecutar',
-    startError: 'El editor de bloques no pudo iniciarse: {0}',
+    startError: 'El editor de bloques no pudo iniciarse: {error}',
     configError: 'Los ajustes del módulo no son JSON/YAML válido; se ignoraron.',
-    boardError: 'Placa desconocida "{0}" en los ajustes del módulo. Placas conocidas: {1}.',
-    modeError: 'Modo desconocido "{0}" en los ajustes del módulo. Modos conocidos: {1}.',
-    sendError: 'No se pudo enviar el código: {0}',
+    boardError: 'Placa desconocida "{board}" en los ajustes del módulo. Placas conocidas: {boards}.',
+    modeError: 'Modo desconocido "{mode}" en los ajustes del módulo. Modos conocidos: {modes}.',
+    sendError: 'No se pudo enviar el código: {error}',
     catVariables: 'Variables',
     catLogic: 'Lógica',
     catLoops: 'Bucles',
@@ -200,10 +200,10 @@ for (const lang of Object.keys(TEXTS)) {
 
 const language = () => (window.Edrys?.language || 'en').split('-')[0]
 
-/** The text for `key`, with {0}, {1}, … filled from `args`. */
-function t(key, ...args) {
+/** The text for `key`, with each {name} filled from `vars`. */
+function t(key, vars = {}) {
   const text = TEXTS[language()]?.[key] ?? TEXTS.en[key]
-  return text?.replace(/\{(\d)\}/g, (_, i) => args[i])
+  return text?.replace(/\{(\w+)\}/g, (all, name) => vars[name] ?? all)
 }
 
 // Fills every element marked data-i18n (text), data-i18n-title or data-i18n-label (aria-label).
